@@ -3,7 +3,7 @@ layout: default
 title: PostgreSQL Internals Workshop 2026
 ---
 
-# PostgreSQL Internals Workshop 2026
+Author: Dinesh Salve ([LinkedIn](https://www.linkedin.com/in/dinesh-salve/){:target="_blank" rel="noopener noreferrer"})
 
 Choose a resource:
 

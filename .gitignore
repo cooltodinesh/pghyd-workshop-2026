@@ -1,3 +1,5 @@
 postgres/
 pg-workshop-data/
 pg-workshop.log
+.sass-cache/
+_site/

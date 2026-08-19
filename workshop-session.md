@@ -185,3 +185,20 @@ PostgreSQL extension that blocks guarded DDL outside a maintenance window.
 Workshop tasks include reading code, understanding its
 GUCs and regression tests, and implementing an
 improvement through a fork and pull request.
+
+## More topics to explore
+
+- **Add a new GUC:** define a setting, choose its scope and default, and explore
+  check, assign, and show hooks.
+- **Add a simple SQL-callable C function:** wire a C function into SQL and learn
+  `Datum`, `PG_FUNCTION_ARGS`, null handling, type conversion, and catalog
+  registration.
+- **Add a regression test and intentionally break it:** add SQL and expected
+  output, run the regression suite, inspect `regression.diffs`, and fix the
+  failure.
+- **Add a field to `EXPLAIN` output:** follow plan and executor data into the
+  explain machinery and expose one new diagnostic value.
+- **Understand and use `perf`:** record a PostgreSQL workload, inspect hot
+  functions and call stacks, and connect profiling output back to the source.
+- **Implement a foreign data wrapper:** expose a simple external resource as a
+  PostgreSQL foreign table and learn the FDW planning and execution callbacks.
