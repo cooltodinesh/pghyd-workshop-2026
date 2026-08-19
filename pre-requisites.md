@@ -10,7 +10,7 @@ Use Ubuntu 24.04 LTS:
 
 - **Linux:** Native Ubuntu
 - **Windows:** WSL2 with Ubuntu 24.04
-- **macOS:** An Ubuntu 24.04 virtual machine to debug using gdb. Native macOS primarily uses LLDB.
+- **macOS:** An Ubuntu 24.04 virtual machine to debug using gdb. Native macOS primarily uses LLDB. To get ubuntu VM, try installing it using lima - https://github.com/lima-vm/lima
 
 Windows users should keep the PostgreSQL source in the WSL filesystem, under
 the workshop directory configured below, rather than under `/mnt/c`, where
@@ -171,6 +171,12 @@ In another terminal, attach GDB using the returned process ID:
 
 ```bash
 sudo gdb -p <backend-pid>
+
+# gui mode
+sudo gdb -p <backend-pid> --tui
+
+# toggle between command mode to run gdb command and UI mode to scroll through source in gdb using ctrl+x and then press o
+# (small letter O).
 ```
 
 At the GDB prompt:
