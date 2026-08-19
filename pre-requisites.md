@@ -10,9 +10,7 @@ Use Ubuntu 24.04 LTS:
 
 - **Linux:** Native Ubuntu
 - **Windows:** WSL2 with Ubuntu 24.04
-- **macOS:** An Ubuntu 24.04 virtual machine is recommended because the
-  workshop uses GDB. Native macOS primarily uses LLDB, while GDB requires
-  additional code-signing configuration.
+- **macOS:** An Ubuntu 24.04 virtual machine to debug using gdb. Native macOS primarily uses LLDB.
 
 Windows users should keep the PostgreSQL source in the WSL filesystem, under
 the workshop directory configured below, rather than under `/mnt/c`, where
@@ -44,8 +42,6 @@ sudo apt install -y \
   libicu-dev \
   locales
 ```
-
-Only dependencies needed by the workshop configuration are required.
 
 ## Editor requirements
 
@@ -88,6 +84,7 @@ cd "$PG_WORKSHOP_ROOT/postgres"
 mkdir -p build/debug install/debug
 cd build/debug
 
+# On macOS, use --without-icu by default to avoid installing any new libraries.
 ../../configure \
   --prefix="$PG_WORKSHOP_ROOT/postgres/install/debug" \
   --enable-debug \
@@ -95,8 +92,8 @@ cd build/debug
   CFLAGS="-O0 -g3"
 
 make -j"$(nproc)"
-make check
 make install
+make check
 export PATH="$PG_WORKSHOP_ROOT/postgres/install/debug/bin:$PATH"
 ```
 
